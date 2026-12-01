@@ -1,4 +1,5 @@
-import "inputs/01.txt" as inputs : Str
+import "inputs/01.example.txt" as inputs : Str
+# import "inputs/01.txt" as inputs : Str
 
 main! = |_args| {
 	echo!("Hello world")
@@ -27,8 +28,9 @@ main! = |_args| {
 		)
 
 	top : List((U64, Dec))
-	top = counts.to_list()
-		|> List.sort_by_reversed(|(_, count)| count)
+	top = counts
+		|> Dict.to_list
+		|> List.sort_by(|(_, count)| count)
 		|> List.take_first(3)
 
 	top.for_each!(|(num, count)|
