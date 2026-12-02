@@ -34,8 +34,8 @@ index_of = |b|
 step : U64, U64 -> U64
 step = |cur, next| ((next + size - cur - 1) % size) + 1
 
-calculate_distance! : Str -> U64
-calculate_distance! = |program| {
+calculate_distance : Str -> U64
+calculate_distance = |program| {
 	final = List.fold(
 		Str.to_utf8(program).map(index_of),
 		{ cur: 0, total: 0 },
@@ -73,12 +73,12 @@ optimise_program = |program| {
 
 main! = |_args| {
 	program = "gorbbogrvgvbgbroobvrrbrvgobboborobbgrbbgrooobovbbgobrbrobrrbrboooorvrrborogvgrbobbovgboogorbbobbvobvrbgvroogvrogbgrvggrbvrovrbgbovorbgovbvobvbrbgogrovbobobgobgovgvovvvgvvvrrrbbggbgvooovvbgroggoboobvvbgbboorobvbvobgbbbbvrbobgbvrrbbrrvvboobvrbgvbobovobgovvgbvgvovbggvvovrggbrrborggrbrrorvogbrobrggoorogvgbrvbobogggoborrggrgbvobbogobgvovbvvvobvorvgobrbogorovbgvvbbobbgrrogrogbrrggoorovbbboobvvoorvggbbogovbbovgbrovgobvgrrrovgogggbobbooovvbbbrgogobggoovgrbbvgvbogrggogbrvogvbgbbrvvvvbboorboorrbbgorbgorrorrvgoobbbvbooooggvborgbgggbgorogbvbgogvvbobvbbbbogogvvovgvrbggbggrovooooobvbbgboobobvbvgrogovbbvbvrbgovoorbogorbrobggrggooovbbbrogbvgoboorgvbrogoogrgrgoovorororbvorvvrggbbvbrgvboovovrborggrbvbbgboooogvbborrrbvvrvrrrogvborobvrboorrrgbogooogorbrbbgrvgvbbvrvbbgovggrogbvbbbgvgroogoovbbbvvoorvvorroobobvoogbrorrobovgobbgbovbroovvggvroggovbbbvvbbovogogbgoogrgbvbrrogvvororvrbgoovbrrgobvoobvgoogrvborbgbbgrorbgvoorgoboobgvvvvgvbbbovobroorvgbbbbovgbvbvgrgbvbovbrbgbbrvvrgrgooooorbbobgorvgoogvgrrovvrbobrbbvrgbrvrvrvgboobvrrbgbvggggoovbbbbrovvbgbroboboborggbrgbgobrogboorrrbbvgvboorr"
-	echo!("Output part 1: ${calculate_distance!(program).to_str()}\n")
+	echo!("Output part 1: ${calculate_distance(program).to_str()}\n")
 	echo!("Output part 2, optimisation: ${optimise_program(program)}\n")
-	echo!("Output part 2, distance: ${calculate_distance!(optimise_program(program)).to_str()}\n")
+	echo!("Output part 2, distance: ${calculate_distance(optimise_program(program)).to_str()}\n")
 	Ok({})
 }
 
-expect 11 == calculate_distance!("roygbv")
-expect 30 == calculate_distance!("vbgyor")
-expect 35 == calculate_distance!("vvvvvv")
+expect 11 == calculate_distance("roygbv")
+expect 30 == calculate_distance("vbgyor")
+expect 35 == calculate_distance("vvvvvv")
