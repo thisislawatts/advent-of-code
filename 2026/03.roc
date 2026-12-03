@@ -63,20 +63,27 @@ count_squares = |grid| {
 	)
 }
 
-# Squares with top-left corner (r, c), for each side length s up to max_s.
+# Squares with their top-leftmost corner at (r, c), any rotation.
+# k enumerates (down, left) edge pairs: the first edge goes `down` rows and
+# `left` columns from (r, c), the perpendicular edge goes `left` rows down and
+# `down` columns right. left = (k-1) % (c+1) stays in 0..c, so c - left never
+# underflows, and k starts at 1 to match the existing call site.
 squares_from : List(List(U8)), U64, U64, U64, U64 -> U64
-squares_from = |grid, r, c, max_s, s| {
-	if s > max_s {
+squares_from = |grid, r, c, max_s, k| {
+	down = ((k - 1) // (c + 1)) + 1
+	left = (k - 1) % (c + 1)
+	if down > max_s {
 		0
 	} else {
-		top_right = is_tree(grid, r, c + s)
-		bottom_left = is_tree(grid, r + s, c)
-		bottom_right = is_tree(grid, r + s, c + s)
-		if top_right and bottom_left and bottom_right {
-			1 + squares_from(grid, r, c, max_s, s + 1)
+		edge_end = is_tree(grid, r + down, c - left)
+		perp_end = is_tree(grid, r + left, c + down)
+		opposite = is_tree(grid, r + down + left, c + down - left)
+		found = if edge_end and perp_end and opposite {
+			1
 		} else {
-			squares_from(grid, r, c, max_s, s + 1)
+			0
 		}
+		found + squares_from(grid, r, c, max_s, k + 1)
 	}
 }
 
